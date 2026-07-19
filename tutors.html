@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutors - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="hero" style="padding: 3rem 1rem; background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Meet Our Expert Tutors</h1>
+        <p>Learn from the best educators in Nigeria with proven track records</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TUTORS SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        <!-- Tutor 1 -->
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="tutor-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 1rem;">👩‍🏫</div>
+            <h3>Dr. Amara Okonkwo</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Biology Specialist</p>
+          </div>
+          <p style="text-align: center; color: var(--text-light-secondary); margin-bottom: 1rem; font-size: 0.9rem;">PhD in Biology with 5+ years of teaching experience. Certified by Royal Society.</p>
+          <div style="display: flex; justify-content: space-around; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">1,240</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Students</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">12</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Courses</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">⭐ 4.9</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Rating</div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-block">View Profile</a>
+        </div>
+
+        <!-- Tutor 2 -->
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="tutor-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 1rem;">👨‍🏫</div>
+            <h3>Prof. Kunle Adeyemi</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Mathematics Expert</p>
+          </div>
+          <p style="text-align: center; color: var(--text-light-secondary); margin-bottom: 1rem; font-size: 0.9rem;">MSc Mathematics, Cambridge certified with 8 years of experience. Former university lecturer.</p>
+          <div style="display: flex; justify-content: space-around; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">856</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Students</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">15</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Courses</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">⭐ 4.8</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Rating</div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-block">View Profile</a>
+        </div>
+
+        <!-- Tutor 3 -->
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="tutor-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 1rem;">👩‍🏫</div>
+            <h3>Mrs. Tunde Bello</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Chemistry Instructor</p>
+          </div>
+          <p style="text-align: center; color: var(--text-light-secondary); margin-bottom: 1rem; font-size: 0.9rem;">BSc Chemistry, Royal Society certified tutor with 6 years of excellence in teaching.</p>
+          <div style="display: flex; justify-content: space-around; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">742</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Students</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">10</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Courses</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">⭐ 4.7</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Rating</div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-block">View Profile</a>
+        </div>
+
+        <!-- Tutor 4 -->
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="tutor-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 1rem;">👨‍🏫</div>
+            <h3>Engr. Chidi Okoro</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Physics Teacher</p>
+          </div>
+          <p style="text-align: center; color: var(--text-light-secondary); margin-bottom: 1rem; font-size: 0.9rem;">MEng Physics, JAMB certified with 6 years of specialized experience in exam preparation.</p>
+          <div style="display: flex; justify-content: space-around; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">632</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Students</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">9</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Courses</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">⭐ 4.6</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Rating</div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-block">View Profile</a>
+        </div>
+
+        <!-- Tutor 5 -->
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="tutor-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 1rem;">👩‍🏫</div>
+            <h3>Miss Ngozi Uche</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">English Language Specialist</p>
+          </div>
+          <p style="text-align: center; color: var(--text-light-secondary); margin-bottom: 1rem; font-size: 0.9rem;">BA English Literature, experienced in WAEC & JAMB prep with excellent student feedback.</p>
+          <div style="display: flex; justify-content: space-around; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">1,045</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Students</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">11</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Courses</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">⭐ 4.9</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Rating</div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-block">View Profile</a>
+        </div>
+
+        <!-- Tutor 6 -->
+        <div class="card">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="tutor-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; margin: 0 auto 1rem;">👩‍🏫</div>
+            <h3>Dr. Folake Oladele</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Economics Lecturer</p>
+          </div>
+          <p style="text-align: center; color: var(--text-light-secondary); margin-bottom: 1rem; font-size: 0.9rem;">PhD Economics, passionate educator dedicated to making economics accessible and interesting.</p>
+          <div style="display: flex; justify-content: space-around; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light);">
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">456</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Students</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">8</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Courses</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-weight: 600;">⭐ 4.5</div>
+              <div class="text-muted" style="font-size: 0.8rem;">Rating</div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-block">View Profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+        <div class="flex gap-2" style="margin-top: 1rem;">
+          <button class="btn-icon secondary">f</button>
+          <button class="btn-icon secondary">𝕏</button>
+          <button class="btn-icon secondary">📷</button>
+          <button class="btn-icon secondary">in</button>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

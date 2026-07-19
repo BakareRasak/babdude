@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Babdude Tutorial Centre - Online Learning Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <!-- ===== HEADER & NAVIGATION ===== -->
+    <nav>
+      <div class="navbar">
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🎓</div>
+          <span>Babdude</span>
+        </a>
+
+        <!-- Nav Links (Desktop/Tablet) -->
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Search Bar (Tablet/Desktop) -->
+        <div class="search-bar">
+          <input
+            type="text"
+            placeholder="Search courses..."
+            aria-label="Search"
+          />
+        </div>
+
+        <!-- Right Navigation Items -->
+        <div class="nav-right">
+          <!-- Theme Toggle -->
+          <button class="btn-icon theme-toggle" aria-label="Toggle theme">
+            🌙
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="profile-dropdown">
+            <button class="profile-btn" aria-label="User menu">👤</button>
+            <div class="profile-menu">
+              <div class="user-info">
+                <div class="user-name">Adeyemi Adeyinka</div>
+                <div class="user-role">Student</div>
+              </div>
+
+              <div class="menu-section">
+                <div class="menu-title">Dashboards</div>
+                <a href="student-dashboard.html">📚 Student Dashboard</a>
+                <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+                <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+              </div>
+
+              <div class="menu-divider"></div>
+
+              <div class="menu-section">
+                <a href="profile.html">👤 My Profile</a>
+                <a href="settings.html">⚙️ Settings</a>
+                <a href="notifications.html">🔔 Notifications</a>
+              </div>
+
+              <div class="menu-divider"></div>
+
+              <div class="menu-section">
+                <button onclick="logout()">🚪 Logout</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Login Button (Desktop only) -->
+          <a href="login.html" class="btn btn-small login-btn">Login</a>
+
+          <!-- Hamburger Menu (Mobile/Tablet) -->
+          <button class="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (Shown on hamburger click) -->
+      <div class="mobile-nav-menu">
+        <div class="mobile-search">
+          <input
+            type="text"
+            placeholder="Search courses..."
+            aria-label="Search"
+          />
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-footer">
+          <a href="login.html" class="btn btn-small" style="width: 100%"
+            >Login</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Master Nigerian & International Exams</h1>
+          <p>
+            Get expert tutoring in WAEC, JAMB, and beyond. Learn from certified
+            tutors at your own pace.
+          </p>
+          <div class="hero-buttons">
+            <a href="courses.html" class="btn btn-large">Browse Courses</a>
+            <a href="register.html" class="btn-secondary btn-large"
+              >Get Started Free</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED COURSES SECTION ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Courses</h2>
+          <p class="text-muted">Learn from the best tutors in Nigeria</p>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Course Card 1 -->
+          <a class="course-card" style="text-decoration: none">
+            <div
+              class="course-image"
+              style="
+                position: relative;
+                background: #000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                width="100%"
+                height="100%"
+                style="display: block; object-fit: contain"
+                controls
+              >
+                <source src="biology-class.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="course-content">
+              <span class="badge mb-1">UTME</span>
+              <h3 class="course-title">UTME Biology: EUGLENA</h3>
+              <p class="course-description">
+                UTME Practice question and answer
+              </p>
+              <div class="course-footer">
+                <div class="tutor-info">
+                  <div class="tutor-avatar">DS</div>
+                  <div>
+                    <div>Dr. Daramola Samson</div>
+                    <div class="text-muted">1,240 students</div>
+                  </div>
+                </div>
+                <div class="text-muted">⭐ 4.9</div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Course Card 2 -->
+          <a href="#" class="course-card" style="text-decoration: none">
+            <div
+              class="course-image"
+              style="background: linear-gradient(135deg, #4a0e5e, #9c27b0)"
+            ></div>
+            <div class="course-content">
+              <span class="badge mb-1">JAMB</span>
+              <h3 class="course-title">JAMB Mathematics Intensive</h3>
+              <p class="course-description">
+                Score high in JAMB mathematics with proven strategies
+              </p>
+              <div class="course-footer">
+                <div class="tutor-info">
+                  <div class="tutor-avatar">KA</div>
+                  <div>
+                    <div>Prof. Kunle</div>
+                    <div class="text-muted">856 students</div>
+                  </div>
+                </div>
+                <div class="text-muted">⭐ 4.8</div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Course Card 3 -->
+          <a class="course-card" style="text-decoration: none">
+            <div
+              class="course-image"
+              style="
+                position: relative;
+                background: #000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                width="100%"
+                height="100%"
+                style="display: block; object-fit: contain"
+                controls
+              >
+                <source src="chemistry-class.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="course-content">
+              <span class="badge mb-1">WAEC</span>
+              <h3 class="course-title">
+                PHYSICS:The Concept of Hydro Electricity
+              </h3>
+              <p class="course-description">
+                Comprehensive Physics course for WAEC & JAMB
+              </p>
+              <div class="course-footer">
+                <div class="tutor-info">
+                  <div class="tutor-avatar">BD</div>
+                  <div>
+                    <div>Babdude</div>
+                    <div class="text-muted">742 students</div>
+                  </div>
+                </div>
+                <div class="text-muted">⭐ 4.7</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem">
+          <a href="courses.html" class="btn">View All Courses →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US SECTION ===== -->
+    <section class="section" style="background: var(--bg-lighter)">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Babdude?</h2>
+          <p class="text-muted">Experience premium online learning</p>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card text-center">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem">👨‍🏫</div>
+            <h4>Expert Tutors</h4>
+            <p class="text-muted">
+              Certified and experienced tutors with proven track records
+            </p>
+          </div>
+          <div class="card text-center">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem">⏰</div>
+            <h4>Learn Your Way</h4>
+            <p class="text-muted">Study at your own pace, anytime, anywhere</p>
+          </div>
+          <div class="card text-center">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem">🎓</div>
+            <h4>Certified</h4>
+            <p class="text-muted">
+              Get recognized certificates upon completion
+            </p>
+          </div>
+          <div class="card text-center">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem">🏆</div>
+            <h4>Results-Driven</h4>
+            <p class="text-muted">Proven track record of student success</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATISTICS SECTION ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-4">
+          <div class="stat-card">
+            <div class="stat-value">12,500+</div>
+            <div class="stat-label">Active Students</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">250+</div>
+            <div class="stat-label">Expert Tutors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">500+</div>
+            <div class="stat-label">Courses Available</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">98%</div>
+            <div class="stat-label">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section class="section" style="background: var(--bg-lighter)">
+      <div class="container">
+        <div class="section-header">
+          <h2>Student Success Stories</h2>
+          <p class="text-muted">Hear from our top performers</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <div style="margin-bottom: 1rem">⭐⭐⭐⭐⭐</div>
+            <p style="margin-bottom: 1rem; font-style: italic">
+              "Babdude helped me score 257 in JAMB! The tutors are amazing and
+              lessons are crystal clear."
+            </p>
+            <div class="flex gap-2">
+              <div class="tutor-avatar">AM</div>
+              <div>
+                <div style="font-weight: 600">Aisha Musa</div>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  Scored 257 in JAMB
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="margin-bottom: 1rem">⭐⭐⭐⭐⭐</div>
+            <p style="margin-bottom: 1rem; font-style: italic">
+              "I improved from C4 to A1 in Chemistry. The structured lessons
+              really make a difference."
+            </p>
+            <div class="flex gap-2">
+              <div class="tutor-avatar">CJ</div>
+              <div>
+                <div style="font-weight: 600">Chukwu Joseph</div>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  WAEC Chemistry A1
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="margin-bottom: 1rem">⭐⭐⭐⭐⭐</div>
+            <p style="margin-bottom: 1rem; font-style: italic">
+              "Best online platform for exam prep. Highly recommended for anyone
+              serious about success."
+            </p>
+            <div class="flex gap-2">
+              <div class="tutor-avatar">OB</div>
+              <div>
+                <div style="font-weight: 600">Oluwatoyin Bami</div>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  JAMB Full Score
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section
+      class="section"
+      style="
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        text-align: center;
+      "
+    >
+      <div class="container">
+        <h2 style="color: white; margin-bottom: 1rem">
+          Ready to Transform Your Learning?
+        </h2>
+        <p style="font-size: 1.05rem; margin-bottom: 2rem; opacity: 0.95">
+          Join over 12,500 students achieving their goals with Babdude
+        </p>
+        <a
+          href="register.html"
+          class="btn"
+          style="background: white; color: var(--primary); border-color: white"
+          >Start Learning Today →</a
+        >
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Babdude</h3>
+          <p class="text-muted">
+            Transforming education through quality online learning and expert
+            tutoring.
+          </p>
+          <div class="flex gap-2" style="margin-top: 1rem">
+            <button class="btn-icon secondary">f</button>
+            <button class="btn-icon secondary">𝕏</button>
+            <button class="btn-icon secondary">📷</button>
+            <button class="btn-icon secondary">in</button>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="tutors.html">Tutors</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Learning</h3>
+          <ul>
+            <li><a href="courses.html">WAEC Courses</a></li>
+            <li><a href="courses.html">JAMB Prep</a></li>
+            <li><a href="courses.html">Science Courses</a></li>
+            <li><a href="courses.html">Certifications</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2024 Babdude Tutorial Centre. All rights reserved. |
+          Transforming Education Through Technology
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .quiz-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .quiz-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 2rem;
+    }
+
+    body[data-theme="dark"] .question-card {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .question-number {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      background: white;
+    }
+
+    body[data-theme="dark"] .quiz-option {
+      background: rgba(30, 41, 59, 0.2);
+      border-color: var(--border-dark);
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: rgba(107, 27, 154, 0.05);
+    }
+
+    .quiz-option input[type="radio"] {
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: rgba(107, 27, 154, 0.1);
+    }
+
+    .quiz-option label {
+      cursor: pointer;
+      flex: 1;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-results {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+
+    body[data-theme="dark"] .quiz-results {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .score-display {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 1rem 0;
+    }
+
+    .score-message {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .result-detail {
+      display: flex;
+      justify-content: space-around;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .result-detail {
+      border-top-color: var(--border-dark);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .result-stat {
+      text-align: center;
+    }
+
+    .result-stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+
+    .result-stat-label {
+      font-size: 0.85rem;
+      color: var(--text-light-secondary);
+    }
+
+    body[data-theme="dark"] .result-stat-label {
+      color: var(--text-dark-secondary);
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== QUIZ CONTENT ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="quiz-container">
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+          <div class="quiz-timer">⏱️ Time: 25:30</div>
+          <h1 style="margin: 1rem 0; color: white;">Respiratory System Quiz</h1>
+          <p>Test your knowledge on the respiratory system - 10 questions, 30 minutes</p>
+          <div class="progress-bar-container">
+            <div class="progress-bar" style="width: 30%;"></div>
+          </div>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem;">Question 3 of 10</p>
+        </div>
+
+        <!-- Quiz Form -->
+        <form id="quizForm">
+          <!-- Question 1 -->
+          <div class="question-card">
+            <span class="question-number">Question 1 of 10</span>
+            <div class="question-text">What is the primary function of the respiratory system?</div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="a" onclick="selectOption(this)">
+                <span>To pump blood throughout the body</span>
+              </label>
+              <label class="quiz-option selected">
+                <input type="radio" name="q1" value="b" checked onclick="selectOption(this)">
+                <span>To exchange oxygen and carbon dioxide with the environment</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="c" onclick="selectOption(this)">
+                <span>To digest food and absorb nutrients</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="d" onclick="selectOption(this)">
+                <span>To filter waste products from the blood</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="question-card">
+            <span class="question-number">Question 2 of 10</span>
+            <div class="question-text">Which of the following is NOT part of the upper respiratory system?</div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="a" onclick="selectOption(this)">
+                <span>Nasal cavity</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="b" onclick="selectOption(this)">
+                <span>Pharynx</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="c" onclick="selectOption(this)">
+                <span>Larynx</span>
+              </label>
+              <label class="quiz-option selected">
+                <input type="radio" name="q2" value="d" checked onclick="selectOption(this)">
+                <span>Alveoli (found in lungs)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="question-card">
+            <span class="question-number">Question 3 of 10</span>
+            <div class="question-text">What is the name of the small air sacs in the lungs where gas exchange occurs?</div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="a" onclick="selectOption(this)">
+                <span>Bronchi</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="b" onclick="selectOption(this)">
+                <span>Trachea</span>
+              </label>
+              <label class="quiz-option selected">
+                <input type="radio" name="q3" value="c" checked onclick="selectOption(this)">
+                <span>Alveoli</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="d" onclick="selectOption(this)">
+                <span>Diaphragm</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Quiz Controls -->
+          <div class="quiz-controls">
+            <button type="button" class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
+            <button type="button" class="btn btn-secondary" onclick="markQuestion()">⭐ Mark for Review</button>
+            <button type="button" class="btn" onclick="nextQuestion()">Next →</button>
+          </div>
+
+          <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit" class="btn btn-large">Submit Quiz</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function selectOption(element) {
+      const parent = element.closest('.quiz-option');
+      const siblings = parent.parentElement.querySelectorAll('.quiz-option');
+      siblings.forEach(sibling => sibling.classList.remove('selected'));
+      parent.classList.add('selected');
+    }
+
+    function nextQuestion() {
+      showToast('Moving to next question...', 'info');
+    }
+
+    function previousQuestion() {
+      showToast('Going to previous question...', 'info');
+    }
+
+    function markQuestion() {
+      showToast('Question marked for review', 'warning');
+    }
+
+    document.getElementById('quizForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Quiz submitted! Calculating results...', 'success');
+      setTimeout(() => {
+        alert('Your score: 85/100 (85%)\n\nGreat job! You passed the quiz.');
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

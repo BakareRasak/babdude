@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-container {
+      min-height: calc(100vh - 200px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LOGIN SECTION ===== -->
+  <section class="auth-container">
+    <div class="container">
+      <div class="card" style="max-width: 400px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+          <h2 style="margin-bottom: 0.5rem;">Welcome Back</h2>
+          <p class="text-muted">Sign in to your Babdude account</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <label style="display: flex; align-items: center; margin: 0; cursor: pointer;">
+              <input type="checkbox" name="remember" style="width: auto; margin-right: 0.5rem; cursor: pointer;">
+              Remember me
+            </label>
+            <a href="#" class="text-muted" style="font-size: 0.9rem;">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-block btn-large">Sign In</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem;">
+          Don't have an account? <a href="register.html">Create one now</a>
+        </p>
+
+        <!-- Social Login (Optional) -->
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light);">
+          <p class="text-muted" style="text-align: center; font-size: 0.85rem; margin-bottom: 1rem;">Or continue with</p>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-secondary btn-block">Google</button>
+            <button type="button" class="btn btn-secondary btn-block">Facebook</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

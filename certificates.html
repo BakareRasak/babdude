@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .certificate-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    body[data-theme="dark"] .certificate-card {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .certificate-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #fff9c4 0%, #fff3b0 100%);
+      border-bottom: 3px solid #fbc02d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certificate-preview::before,
+    .certificate-preview::after {
+      content: '★';
+      position: absolute;
+      font-size: 3rem;
+      color: #fbc02d;
+      opacity: 0.3;
+    }
+
+    .certificate-preview::before {
+      top: 10px;
+      left: 10px;
+    }
+
+    .certificate-preview::after {
+      bottom: 10px;
+      right: 10px;
+    }
+
+    .certificate-content {
+      padding: 1.5rem;
+    }
+
+    .certificate-title {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .certificate-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .certificate-date {
+      color: var(--text-light-secondary);
+      font-size: 0.85rem;
+    }
+
+    body[data-theme="dark"] .certificate-date {
+      color: var(--text-dark-secondary);
+    }
+
+    .certificate-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .certificate-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .certificate-modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    body[data-theme="dark"] .modal-content {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-dark);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .certificate-display {
+      background: linear-gradient(135deg, #fff9c4 0%, #fff3b0 100%);
+      border: 8px solid #fbc02d;
+      padding: 3rem;
+      text-align: center;
+      margin: 2rem 0;
+      border-radius: 8px;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .certificate-display::before,
+    .certificate-display::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fbc02d, #f57f17);
+    }
+
+    .certificate-display::before {
+      top: 20px;
+      left: 20px;
+    }
+
+    .certificate-display::after {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .cert-header {
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      color: #f57f17;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .cert-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-message {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: #333;
+    }
+
+    .cert-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1565c0;
+      margin-bottom: 1rem;
+    }
+
+    .cert-course {
+      font-size: 1.3rem;
+      color: #333;
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .cert-date {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .cert-sig {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 3rem;
+    }
+
+    .cert-sig-line {
+      text-align: center;
+      width: 120px;
+      border-top: 2px solid #333;
+      padding-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #333;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .cert-badge {
+      font-size: 3rem;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CERTIFICATES SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <!-- Page Header -->
+      <div style="margin-bottom: 2rem;">
+        <h1 style="margin-bottom: 0.5rem;">My Certificates</h1>
+        <p class="text-muted">View and download your earned certificates</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-3" style="margin-bottom: 3rem;">
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Certificates Earned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Courses Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">124</div>
+          <div class="stat-label">Hours Learned</div>
+        </div>
+      </div>
+
+      <!-- Certificates Grid -->
+      <div class="certificate-grid">
+        <!-- Certificate 1 -->
+        <div class="certificate-card" onclick="viewCertificate('cert1')">
+          <div class="certificate-preview">🏆</div>
+          <div class="certificate-content">
+            <h3 class="certificate-title">WAEC Biology: Complete Guide</h3>
+            <div class="certificate-info">
+              <span class="badge">Completed</span>
+              <span class="certificate-date">Jun 15, 2024</span>
+            </div>
+            <div class="certificate-actions">
+              <button class="btn btn-small" onclick="downloadCertificate(event)">📥 Download</button>
+              <button class="btn btn-small btn-secondary" onclick="shareCertificate(event)">🔗 Share</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate 2 -->
+        <div class="certificate-card" onclick="viewCertificate('cert2')">
+          <div class="certificate-preview" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-bottom-color: #1976d2;">🏆</div>
+          <div class="certificate-content">
+            <h3 class="certificate-title">JAMB Mathematics Intensive</h3>
+            <div class="certificate-info">
+              <span class="badge success">Completed</span>
+              <span class="certificate-date">May 20, 2024</span>
+            </div>
+            <div class="certificate-actions">
+              <button class="btn btn-small" onclick="downloadCertificate(event)">📥 Download</button>
+              <button class="btn btn-small btn-secondary" onclick="shareCertificate(event)">🔗 Share</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate 3 -->
+        <div class="certificate-card" onclick="viewCertificate('cert3')">
+          <div class="certificate-preview" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); border-bottom-color: #7b1fa2;">🏆</div>
+          <div class="certificate-content">
+            <h3 class="certificate-title">Chemistry: Organic & Inorganic</h3>
+            <div class="certificate-info">
+              <span class="badge success">Completed</span>
+              <span class="certificate-date">Apr 10, 2024</span>
+            </div>
+            <div class="certificate-actions">
+              <button class="btn btn-small" onclick="downloadCertificate(event)">📥 Download</button>
+              <button class="btn btn-small btn-secondary" onclick="shareCertificate(event)">🔗 Share</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- In Progress -->
+      <h2 style="margin: 3rem 0 1.5rem;">Courses in Progress</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h4 style="margin-bottom: 0.5rem;">Physics Fundamentals</h4>
+          <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">Engr. Chidi Okoro</p>
+          <div class="progress-bar-container" style="height: 6px;">
+            <div class="progress-bar" style="width: 60%;"></div>
+          </div>
+          <p class="text-muted" style="font-size: 0.85rem; margin-top: 0.5rem;">60% complete • Certificate upon completion</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 0.5rem;">English Language Mastery</h4>
+          <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">Miss Ngozi Uche</p>
+          <div class="progress-bar-container" style="height: 6px;">
+            <div class="progress-bar" style="width: 35%;"></div>
+          </div>
+          <p class="text-muted" style="font-size: 0.85rem; margin-top: 0.5rem;">35% complete • Certificate upon completion</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATE MODAL ===== -->
+  <div id="certificateModal" class="certificate-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCertificate()">✕</button>
+      
+      <h2 style="text-align: center; margin-bottom: 1.5rem;">Certificate of Completion</h2>
+
+      <!-- Certificate Display -->
+      <div class="certificate-display">
+        <div class="cert-header">Certificate of Completion</div>
+        <div class="cert-body">
+          <div class="cert-message">This is to certify that</div>
+          <div class="cert-name" id="certName">Aisha Musa</div>
+          <div class="cert-message">has successfully completed the course</div>
+          <div class="cert-course" id="certCourse">WAEC Biology: Complete Guide</div>
+          
+          <div class="cert-date" id="certDate">Issued on June 15, 2024</div>
+          
+          <div class="cert-sig">
+            <div class="cert-sig-line">
+              Dr. Amara Okonkwo<br>
+              <small>Course Instructor</small>
+            </div>
+            <div class="cert-sig-line">
+              Babdude<br>
+              <small>Certificate Authority</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+        <button class="btn btn-block" onclick="downloadCertificateModal()">📥 Download Certificate</button>
+        <button class="btn-secondary btn-block" onclick="shareCertificateModal()">🔗 Share Certificate</button>
+        <button class="btn-secondary btn-block" onclick="closeCertificate()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const certificateData = {
+      cert1: {
+        name: 'Aisha Musa',
+        course: 'WAEC Biology: Complete Guide',
+        date: 'June 15, 2024'
+      },
+      cert2: {
+        name: 'Aisha Musa',
+        course: 'JAMB Mathematics Intensive',
+        date: 'May 20, 2024'
+      },
+      cert3: {
+        name: 'Aisha Musa',
+        course: 'Chemistry: Organic & Inorganic',
+        date: 'April 10, 2024'
+      }
+    };
+
+    function viewCertificate(certId) {
+      const data = certificateData[certId];
+      document.getElementById('certName').textContent = data.name;
+      document.getElementById('certCourse').textContent = data.course;
+      document.getElementById('certDate').textContent = 'Issued on ' + data.date;
+      document.getElementById('certificateModal').classList.add('active');
+    }
+
+    function closeCertificate() {
+      document.getElementById('certificateModal').classList.remove('active');
+    }
+
+    function downloadCertificate(e) {
+      e.stopPropagation();
+      showToast('Certificate downloaded successfully!', 'success');
+    }
+
+    function downloadCertificateModal() {
+      showToast('Certificate downloaded successfully!', 'success');
+    }
+
+    function shareCertificate(e) {
+      e.stopPropagation();
+      showToast('Share link copied to clipboard!', 'success');
+    }
+
+    function shareCertificateModal() {
+      showToast('Share link copied to clipboard!', 'success');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('certificateModal').addEventListener('click', (e) => {
+      if (e.target.id === 'certificateModal') {
+        closeCertificate();
+      }
+    });
+  </script>
+</body>
+</html>

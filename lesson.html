@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 1024px) {
+      .lesson-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-darker);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lesson-content {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .lesson-content {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .lesson-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-light-secondary);
+    }
+
+    body[data-theme="dark"] .lesson-meta {
+      color: var(--text-dark-secondary);
+    }
+
+    .lesson-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-light);
+      margin: 1.5rem -1.5rem 0 -1.5rem;
+      padding: 0 1.5rem;
+    }
+
+    body[data-theme="dark"] .tabs {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .tab-btn {
+      padding: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-light-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition-fast);
+      margin-bottom: -2px;
+    }
+
+    body[data-theme="dark"] .tab-btn {
+      color: var(--text-dark-secondary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-pane {
+      display: none;
+      padding: 1.5rem;
+      margin: -1.5rem -1.5rem 0 -1.5rem;
+      padding: 1.5rem;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .comment {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .comment {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .comment:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .comment-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .comment-body {
+      flex: 1;
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .comment-name {
+      font-weight: 600;
+    }
+
+    .comment-time {
+      font-size: 0.8rem;
+      color: var(--text-light-secondary);
+    }
+
+    body[data-theme="dark"] .comment-time {
+      color: var(--text-dark-secondary);
+    }
+
+    .comment-text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .comment-reply {
+      border-left: 3px solid var(--primary);
+      padding-left: 1rem;
+      margin-left: 2rem;
+      margin-top: 1rem;
+    }
+
+    .sidebar-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 1.5rem;
+    }
+
+    body[data-theme="dark"] .sidebar-card {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .sidebar-card h4 {
+      margin-bottom: 1rem;
+    }
+
+    .course-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem;
+    }
+
+    body[data-theme="dark"] .course-item {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .course-item:last-child {
+      border-bottom: none;
+    }
+
+    .course-item a {
+      display: block;
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    body[data-theme="dark"] .course-item a {
+      color: var(--text-dark);
+    }
+
+    .course-item a:hover {
+      color: var(--primary);
+    }
+
+    .progress-bar-container {
+      height: 4px;
+      background: var(--bg-lighter);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    body[data-theme="dark"] .progress-bar-container {
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--success);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LESSON CONTENT ===== -->
+  <section class="section">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div style="margin-bottom: 1.5rem; font-size: 0.9rem;">
+        <a href="courses.html">Courses</a> / 
+        <a href="#">WAEC Biology</a> / 
+        <span style="color: var(--primary);">Human Anatomy: Respiratory System</span>
+      </div>
+
+      <!-- Main Lesson Layout -->
+      <div class="lesson-layout">
+        <!-- Main Content -->
+        <div>
+          <!-- Video Player -->
+          <div class="video-player">
+            ▶️ Video Player - Human Anatomy: Respiratory System (45 mins)
+          </div>
+
+          <!-- Lesson Info Card -->
+          <div class="lesson-content">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h2 style="margin-bottom: 0.5rem;">Human Anatomy: Respiratory System</h2>
+                <div class="lesson-meta">
+                  <span>👨‍🏫 Dr. Amara Okonkwo</span>
+                  <span>⏱️ 45 minutes</span>
+                  <span>⭐ 4.9 rating</span>
+                  <span>👥 2.5K students</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary">❤️ Save</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+              <button class="tab-btn active" onclick="switchTab(event, 'overview-tab')">Overview</button>
+              <button class="tab-btn" onclick="switchTab(event, 'notes-tab')">Notes</button>
+              <button class="tab-btn" onclick="switchTab(event, 'resources-tab')">Resources</button>
+              <button class="tab-btn" onclick="switchTab(event, 'comments-tab')">Comments</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview-tab" class="tab-pane active">
+              <h4>About This Lesson</h4>
+              <p>Learn about the human respiratory system including its anatomy, functions, and how it works to exchange gases in the body. This comprehensive lesson covers:</p>
+              <ul style="margin-left: 1.5rem; line-height: 2; margin-bottom: 1.5rem;">
+                <li>Structure of the respiratory system</li>
+                <li>How breathing works (mechanics of respiration)</li>
+                <li>Gas exchange in the lungs (alveoli)</li>
+                <li>Common respiratory disorders</li>
+                <li>WAEC exam practice questions</li>
+              </ul>
+              <button class="btn btn-secondary" style="margin-top: 1rem;">Take Quiz →</button>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="notes-tab" class="tab-pane">
+              <h4>Lesson Notes</h4>
+              <p style="margin-bottom: 1rem;">Download comprehensive notes on this topic:</p>
+              <a href="#" class="btn btn-secondary btn-block">📄 Download PDF Notes</a>
+            </div>
+
+            <!-- Resources Tab -->
+            <div id="resources-tab" class="tab-pane">
+              <h4>Additional Resources</h4>
+              <ul style="margin-left: 1.5rem; line-height: 2;">
+                <li><a href="#">📖 Recommended Reading: Biology Textbook Chapter 5</a></li>
+                <li><a href="#">🎬 Related Video: Breathing Mechanics Explained</a></li>
+                <li><a href="#">📊 Infographic: Respiratory System Diagram</a></li>
+                <li><a href="#">📝 Practice Questions: 50 WAEC-style Questions</a></li>
+              </ul>
+            </div>
+
+            <!-- Comments Tab -->
+            <div id="comments-tab" class="tab-pane">
+              <h4 style="margin-bottom: 1.5rem;">Comments & Discussion</h4>
+
+              <!-- Comment Form -->
+              <div style="background: var(--bg-lighter); padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+                <textarea placeholder="Share your thoughts about this lesson..." rows="3" style="margin-bottom: 0.75rem;"></textarea>
+                <button class="btn">Post Comment</button>
+              </div>
+
+              <!-- Comments List -->
+              <div class="comment">
+                <div class="comment-avatar">AM</div>
+                <div class="comment-body">
+                  <div class="comment-header">
+                    <span class="comment-name">Aisha Musa</span>
+                    <span class="comment-time">2 hours ago</span>
+                  </div>
+                  <p class="comment-text">This lesson was really helpful! The way Dr. Amara explained the respiratory system was crystal clear. Looking forward to more lessons from this tutor.</p>
+                  <button class="btn-secondary" style="background: none; border: none; color: var(--primary); cursor: pointer;">Reply</button>
+                  
+                  <!-- Reply -->
+                  <div class="comment-reply">
+                    <div class="comment-header">
+                      <span class="comment-name">Dr. Amara Okonkwo</span>
+                      <span class="comment-time">1 hour ago</span>
+                    </div>
+                    <p class="comment-text">Thank you, Aisha! I'm glad the explanation was clear. Don't forget to practice the exam questions to consolidate your understanding. Great job on engaging with the material!</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="comment">
+                <div class="comment-avatar">CJ</div>
+                <div class="comment-body">
+                  <div class="comment-header">
+                    <span class="comment-name">Chukwu Joseph</span>
+                    <span class="comment-time">30 minutes ago</span>
+                  </div>
+                  <p class="comment-text">Can you provide more examples about gas exchange? I'm still a bit confused about the oxygen and CO2 exchange process.</p>
+                  <button class="btn-secondary" style="background: none; border: none; color: var(--primary); cursor: pointer;">Reply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <!-- Course Info -->
+          <div class="sidebar-card">
+            <h4>Course Progress</h4>
+            <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">8 / 12 lessons completed</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="width: 67%;"></div>
+            </div>
+            <div style="text-align: center; margin-top: 1rem;">
+              <button class="btn btn-block">Next Lesson →</button>
+            </div>
+          </div>
+
+          <!-- Course Content -->
+          <div class="sidebar-card">
+            <h4>Course Content</h4>
+            
+            <div class="course-item" style="padding-top: 0;">
+              <a href="#">📺 Lesson 1: Introduction</a>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="course-item">
+              <a href="#">📺 Lesson 2: Basic Anatomy</a>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="course-item">
+              <a href="#" style="color: var(--primary); font-weight: 600;">📺 Lesson 3: Respiratory System (Current)</a>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 67%;"></div>
+              </div>
+            </div>
+
+            <div class="course-item">
+              <a href="#">📺 Lesson 4: Circulatory System</a>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="course-item">
+              <a href="#">📝 Quiz: Unit 1 Assessment</a>
+            </div>
+
+            <div class="course-item">
+              <a href="#">🏆 Certificate: Completion</a>
+            </div>
+          </div>
+
+          <!-- Related Lessons -->
+          <div class="sidebar-card">
+            <h4>Related Lessons</h4>
+            <div class="course-item" style="padding-top: 0;">
+              <a href="#">Circulatory System Basics</a>
+            </div>
+            <div class="course-item">
+              <a href="#">Gas Exchange Process</a>
+            </div>
+            <div class="course-item">
+              <a href="#">Common Respiratory Disorders</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchTab(e, tabId) {
+      e.preventDefault();
+      
+      // Hide all tab panes
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+      
+      // Remove active class from all buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabId).classList.add('active');
+      e.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

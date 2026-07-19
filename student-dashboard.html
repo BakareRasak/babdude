@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dashboard-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    body[data-theme="dark"] .dashboard-card {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-label {
+      font-size: 0.9rem;
+      color: var(--text-light-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.5rem;
+    }
+
+    .progress-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .progress-item {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .progress-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      height: 6px;
+      background: var(--bg-lighter);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 0 1rem;
+    }
+
+    body[data-theme="dark"] .progress-bar-container {
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--success), #10B981);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== DASHBOARD CONTENT ===== -->
+  <section class="section">
+    <div class="container">
+      <!-- Welcome Card -->
+      <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; margin-bottom: 2rem;">
+        <div class="flex-between">
+          <div>
+            <h2 style="margin-bottom: 0.5rem; color: white;">Welcome back, Aisha! 👋</h2>
+            <p>You're making great progress. Keep up the excellent work!</p>
+          </div>
+          <div style="font-size: 3rem;">🎯</div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-4" style="margin-bottom: 3rem;">
+        <div class="dashboard-card">
+          <div class="card-icon">📚</div>
+          <div class="card-value">8</div>
+          <div class="card-label">Courses Enrolled</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">⏱️</div>
+          <div class="card-value">124</div>
+          <div class="card-label">Hours Learned</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">🏆</div>
+          <div class="card-value">3</div>
+          <div class="card-label">Certificates</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">⭐</div>
+          <div class="card-value">87%</div>
+          <div class="card-label">Average Score</div>
+        </div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="grid grid-2" style="gap: 2rem;">
+        <!-- Continue Learning -->
+        <div>
+          <h3 style="margin-bottom: 1.5rem;">📺 Continue Learning</h3>
+          <div class="card">
+            <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); height: 120px; border-radius: 8px; margin-bottom: 1rem;"></div>
+            <h4 style="margin-bottom: 0.5rem;">Human Anatomy: Respiratory System</h4>
+            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">Dr. Amara Okonkwo • 2 minutes left</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="width: 85%;"></div>
+            </div>
+            <button class="btn btn-block" style="margin-top: 1rem;">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Learning Progress -->
+        <div>
+          <h3 style="margin-bottom: 1.5rem;">📊 This Week's Progress</h3>
+          <div class="card">
+            <div class="progress-item">
+              <span>Mathematics</span>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 75%;"></div>
+              </div>
+              <span style="font-weight: 600; margin-left: 1rem;">75%</span>
+            </div>
+            <div class="progress-item">
+              <span>Biology</span>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 92%;"></div>
+              </div>
+              <span style="font-weight: 600; margin-left: 1rem;">92%</span>
+            </div>
+            <div class="progress-item">
+              <span>Chemistry</span>
+              <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 68%;"></div>
+              </div>
+              <span style="font-weight: 600; margin-left: 1rem;">68%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Courses -->
+      <h3 style="margin: 3rem 0 1.5rem;">📚 My Courses</h3>
+      <div class="grid grid-3">
+        <a href="#" class="course-card" style="text-decoration: none;">
+          <div class="course-image"></div>
+          <div class="course-content">
+            <span class="badge mb-1">WAEC</span>
+            <h3 class="course-title">WAEC Biology</h3>
+            <p class="course-description">Complete guide to biology exam</p>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+              <div class="progress-bar-container" style="margin-bottom: 0.5rem;">
+                <div class="progress-bar" style="width: 85%;"></div>
+              </div>
+              <p class="text-muted" style="font-size: 0.8rem;">85% Complete</p>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="course-card" style="text-decoration: none;">
+          <div class="course-image" style="background: linear-gradient(135deg, #4A0E5E, #9C27B0);"></div>
+          <div class="course-content">
+            <span class="badge mb-1">JAMB</span>
+            <h3 class="course-title">JAMB Mathematics</h3>
+            <p class="course-description">Intensive mathematics prep</p>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+              <div class="progress-bar-container" style="margin-bottom: 0.5rem;">
+                <div class="progress-bar" style="width: 45%;"></div>
+              </div>
+              <p class="text-muted" style="font-size: 0.8rem;">45% Complete</p>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="course-card" style="text-decoration: none;">
+          <div class="course-image" style="background: linear-gradient(135deg, #9C27B0, #CE93D8);"></div>
+          <div class="course-content">
+            <span class="badge mb-1">WAEC</span>
+            <h3 class="course-title">Chemistry Organic</h3>
+            <p class="course-description">Organic chemistry mastery</p>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+              <div class="progress-bar-container" style="margin-bottom: 0.5rem;">
+                <div class="progress-bar" style="width: 60%;"></div>
+              </div>
+              <p class="text-muted" style="font-size: 0.8rem;">60% Complete</p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Recommended Courses -->
+      <h3 style="margin: 3rem 0 1.5rem;">💡 Recommended For You</h3>
+      <div class="grid grid-3">
+        <a href="courses.html" class="course-card" style="text-decoration: none;">
+          <div class="course-image" style="background: linear-gradient(135deg, #6B1B9A, #000000);"></div>
+          <div class="course-content">
+            <span class="badge mb-1">JAMB</span>
+            <h3 class="course-title">Physics Fundamentals</h3>
+            <p class="course-description">Complete physics course</p>
+            <div class="course-footer">
+              <div style="flex: 1;">Engr. Chidi</div>
+              <div class="text-muted">⭐ 4.6</div>
+            </div>
+          </div>
+        </a>
+        <a href="courses.html" class="course-card" style="text-decoration: none;">
+          <div class="course-image" style="background: linear-gradient(135deg, #CE93D8, #6B1B9A);"></div>
+          <div class="course-content">
+            <span class="badge mb-1">WAEC</span>
+            <h3 class="course-title">English Language</h3>
+            <p class="course-description">Master English skills</p>
+            <div class="course-footer">
+              <div style="flex: 1;">Miss Ngozi</div>
+              <div class="text-muted">⭐ 4.9</div>
+            </div>
+          </div>
+        </a>
+        <a href="courses.html" class="course-card" style="text-decoration: none;">
+          <div class="course-image" style="background: linear-gradient(135deg, #000000, #6B1B9A);"></div>
+          <div class="course-content">
+            <span class="badge mb-1">WAEC</span>
+            <h3 class="course-title">Economics & Social</h3>
+            <p class="course-description">Economics mastery</p>
+            <div class="course-footer">
+              <div style="flex: 1;">Dr. Folake</div>
+              <div class="text-muted">⭐ 4.5</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

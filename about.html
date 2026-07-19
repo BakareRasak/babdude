@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="hero" style="padding: 3rem 1rem; background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);">
+    <div class="container">
+      <div class="hero-content">
+        <h1>About Babdude Tutorial Centre</h1>
+        <p>Transforming education through quality online learning</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISSION & VISION SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: 3rem;">
+        <div>
+          <h2 style="color: var(--primary); margin-bottom: 1rem;">Our Mission</h2>
+          <p>Babdude Tutorial Centre is dedicated to providing accessible, high-quality education to students across Nigeria and beyond. We believe every student deserves expert guidance to achieve their academic goals, regardless of their background or circumstances.</p>
+          
+          <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Our Vision</h3>
+          <p>To be the leading online learning platform in West Africa, empowering students to achieve excellence in national and international examinations and preparing them for successful futures.</p>
+
+          <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Our Values</h3>
+          <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li><strong>Excellence:</strong> Committed to delivering quality education</li>
+            <li><strong>Accessibility:</strong> Making education affordable and available to all</li>
+            <li><strong>Innovation:</strong> Using technology to improve learning</li>
+            <li><strong>Integrity:</strong> Maintaining honesty and transparency</li>
+          </ul>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 6rem; margin-bottom: 2rem;">🎓</div>
+          <div class="stat-card" style="margin-bottom: 1rem;">
+            <div class="stat-value">10+</div>
+            <div class="stat-label">Years of Experience</div>
+          </div>
+          <div class="stat-card" style="margin-bottom: 1rem;">
+            <div class="stat-value">98%</div>
+            <div class="stat-label">Student Satisfaction</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12.5K</div>
+            <div class="stat-label">Active Students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT WE OFFER SECTION ===== -->
+  <section class="section" style="background: var(--bg-lighter);">
+    <div class="container">
+      <div class="section-header">
+        <h2>What We Offer</h2>
+        <p class="text-muted">Comprehensive learning solutions for exam success</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">📚 WAEC Course Preparation</h4>
+          <p>Comprehensive courses covering all WAEC subjects with practice exams and expert guidance to help you achieve your best grades.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">🎯 JAMB Tutoring & Mock Tests</h4>
+          <p>Specialized JAMB prep courses with mock tests, detailed analysis, and personalized feedback from experienced instructors.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">🔬 Subject-Specific Courses</h4>
+          <p>Deep-dive courses in individual subjects including Sciences, Mathematics, English, Economics, and more.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">🎬 Interactive Lessons & Quizzes</h4>
+          <p>Engaging video lessons, interactive quizzes, and real-time feedback to enhance your learning experience.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">👨‍🏫 One-on-One Tutoring</h4>
+          <p>Personalized tutoring sessions with expert tutors tailored to your learning style and pace.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 1rem;">🏆 Certification Programs</h4>
+          <p>Complete courses and receive recognized certificates to showcase your achievements and skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM HIGHLIGHTS SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Students Choose Babdude</h2>
+        <p class="text-muted">Our commitment to your success</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card text-center">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">⭐</div>
+          <h4>Expert Instructors</h4>
+          <p class="text-muted">250+ qualified and experienced tutors with proven track records of student success.</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">💻</div>
+          <h4>Modern Platform</h4>
+          <p class="text-muted">User-friendly learning management system with seamless access on all devices.</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+          <h4>Results-Focused</h4>
+          <p class="text-muted">98% success rate with students achieving their target scores and exceeding expectations.</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+          <h4>Quality Assurance</h4>
+          <p class="text-muted">Rigorous quality checks and continuous improvement to maintain educational excellence.</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+          <h4>Affordable Pricing</h4>
+          <p class="text-muted">Competitive rates and flexible payment options to make education accessible.</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+          <h4>Lifetime Access</h4>
+          <p class="text-muted">Get lifetime access to course materials for continuous learning and revision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; text-align: center;">
+    <div class="container">
+      <h2 style="color: white; margin-bottom: 1rem;">Join Our Learning Community</h2>
+      <p style="font-size: 1.05rem; margin-bottom: 2rem; opacity: 0.95;">Start your journey to academic excellence with Babdude today</p>
+      <a href="register.html" class="btn" style="background: white; color: var(--primary);">Get Started Free →</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+        <div class="flex gap-2" style="margin-top: 1rem;">
+          <button class="btn-icon secondary">f</button>
+          <button class="btn-icon secondary">𝕏</button>
+          <button class="btn-icon secondary">📷</button>
+          <button class="btn-icon secondary">in</button>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

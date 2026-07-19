@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-sidebar {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      text-align: center;
+      height: fit-content;
+    }
+
+    body[data-theme="dark"] .profile-sidebar {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .profile-avatar-large {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 1rem;
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-role {
+      color: var(--text-light-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    body[data-theme="dark"] .profile-role {
+      color: var(--text-dark-secondary);
+    }
+
+    .profile-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      margin: 1.5rem 0;
+    }
+
+    body[data-theme="dark"] .profile-stats {
+      border-top-color: var(--border-dark);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-label {
+      color: var(--text-light-secondary);
+      font-size: 0.9rem;
+    }
+
+    body[data-theme="dark"] .stat-label {
+      color: var(--text-dark-secondary);
+    }
+
+    .stat-value {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .profile-action {
+      width: 100%;
+    }
+
+    .profile-section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 2rem;
+    }
+
+    body[data-theme="dark"] .profile-section {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .profile-section h3 {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .profile-section h3 {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-section input,
+    .profile-section textarea {
+      margin-top: 0.5rem;
+    }
+
+    .edit-button {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .achievement-item {
+      background: var(--bg-lighter);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .achievement-item {
+      background: rgba(30, 41, 59, 0.5);
+      border-color: var(--border-dark);
+    }
+
+    .achievement-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .achievement-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PROFILE SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <!-- Page Header -->
+      <h1 style="margin-bottom: 2rem;">My Profile</h1>
+
+      <!-- Profile Grid -->
+      <div class="profile-grid">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+          <div class="profile-avatar-large">👩‍🎓</div>
+          <div class="profile-name">Aisha Musa</div>
+          <div class="profile-role">Student • WAEC & JAMB Prep</div>
+          
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-label">Courses</span>
+              <span class="stat-value">8</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Certificates</span>
+              <span class="stat-value">3</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Hours</span>
+              <span class="stat-value">124</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Score</span>
+              <span class="stat-value">87%</span>
+            </div>
+          </div>
+
+          <a href="settings.html" class="btn btn-secondary btn-block mb-2">⚙️ Settings</a>
+          <a href="#" class="btn btn-secondary btn-block">🔒 Security</a>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+          <!-- Personal Information -->
+          <div class="profile-section">
+            <div style="position: relative;">
+              <h3>Personal Information</h3>
+              <button class="btn-secondary edit-button">Edit</button>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>First Name</label>
+                <input type="text" value="Aisha" disabled>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Last Name</label>
+                <input type="text" value="Musa" disabled>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Email Address</label>
+                <input type="email" value="aisha@email.com" disabled>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Phone Number</label>
+                <input type="tel" value="+234 802 xxx xxxx" disabled>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Date of Birth</label>
+                <input type="date" value="2005-06-15" disabled>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Gender</label>
+                <select disabled>
+                  <option selected>Female</option>
+                  <option>Male</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea rows="3" disabled>Passionate learner focused on WAEC and JAMB preparation. Interested in Biology and Chemistry.</textarea>
+            </div>
+          </div>
+
+          <!-- Address Information -->
+          <div class="profile-section">
+            <h3>Address Information</h3>
+            
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Street Address</label>
+                <input type="text" value="123 Education Street" disabled>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>City</label>
+                <input type="text" value="Lagos" disabled>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>State/Province</label>
+                <input type="text" value="Lagos" disabled>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Postal Code</label>
+                <input type="text" value="100001" disabled>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Country</label>
+              <select disabled>
+                <option selected>Nigeria</option>
+                <option>Ghana</option>
+                <option>Kenya</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Education Background -->
+          <div class="profile-section">
+            <h3>Education Background</h3>
+            
+            <div class="form-group">
+              <label>Current Level</label>
+              <select disabled>
+                <option selected>Senior Secondary School</option>
+                <option>Junior Secondary School</option>
+                <option>University</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>School/Institution</label>
+                <input type="text" value="Federal Secondary School, Lagos" disabled>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Expected Graduation</label>
+                <input type="date" value="2024-06-30" disabled>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Target Exams</label>
+              <input type="text" value="WAEC Biology & Chemistry, JAMB Science" disabled>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="profile-section">
+            <h3>Achievements & Badges</h3>
+            
+            <div class="achievement-grid">
+              <div class="achievement-item">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-name">Quick Learner</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">⭐</div>
+                <div class="achievement-name">5-Star Rating</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">🔥</div>
+                <div class="achievement-name">7-Day Streak</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">🎯</div>
+                <div class="achievement-name">Goal Champion</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">🚀</div>
+                <div class="achievement-name">Fast Progress</div>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-icon">💡</div>
+                <div class="achievement-name">Knowledge Master</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="profile-section">
+            <h3>Social Links</h3>
+            <p class="text-muted" style="margin-bottom: 1rem;">Connect your social media profiles</p>
+            
+            <div class="social-links">
+              <button class="btn btn-secondary">f Facebook</button>
+              <button class="btn btn-secondary">𝕏 Twitter</button>
+              <button class="btn btn-secondary">in LinkedIn</button>
+              <button class="btn btn-secondary">📷 Instagram</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.edit-button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Edit mode enabled for this section', 'info');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Babdude Tutorial Centre</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .settings-sidebar {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid var(--border-light);
+      height: fit-content;
+    }
+
+    body[data-theme="dark"] .settings-sidebar {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .settings-menu {
+      list-style: none;
+    }
+
+    .settings-menu li {
+      margin: 0;
+    }
+
+    .settings-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid transparent;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    body[data-theme="dark"] .settings-menu a {
+      color: var(--text-dark);
+    }
+
+    .settings-menu a:hover,
+    .settings-menu a.active {
+      border-left-color: var(--primary);
+      background: rgba(107, 27, 154, 0.05);
+      color: var(--primary);
+    }
+
+    .settings-section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 2rem;
+      display: none;
+    }
+
+    body[data-theme="dark"] .settings-section {
+      background: rgba(30, 41, 59, 0.3);
+      border-color: var(--border-dark);
+    }
+
+    .settings-section.active {
+      display: block;
+    }
+
+    .settings-section h3 {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .settings-section h3 {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .setting-group {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    body[data-theme="dark"] .setting-group {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .setting-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .setting-description {
+      font-size: 0.85rem;
+      color: var(--text-light-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    body[data-theme="dark"] .setting-description {
+      color: var(--text-dark-secondary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: '';
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .danger-zone {
+      background: rgba(239, 68, 68, 0.1);
+      border: 2px solid var(--danger);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .danger-title {
+      color: var(--danger);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .danger-description {
+      color: var(--text-light-secondary);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    body[data-theme="dark"] .danger-description {
+      color: var(--text-dark-secondary);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .checkbox-item label {
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .info-box {
+      background: rgba(59, 130, 246, 0.1);
+      border-left: 4px solid var(--info);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <nav>
+    <div class="navbar">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎓</div>
+        <span>Babdude</span>
+      </a>
+      
+      <!-- Nav Links (Desktop/Tablet) -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- Search Bar (Tablet/Desktop) -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+
+      <!-- Right Navigation Items -->
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" aria-label="Toggle theme">🌙</button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown">
+          <button class="profile-btn" aria-label="User menu">👤</button>
+          <div class="profile-menu">
+            <div class="user-info">
+              <div class="user-name">Adeyemi Adeyinka</div>
+              <div class="user-role">Student</div>
+            </div>
+            
+            <div class="menu-section">
+              <div class="menu-title">Dashboards</div>
+              <a href="student-dashboard.html">📚 Student Dashboard</a>
+              <a href="tutor-dashboard.html">👨‍🏫 Tutor Dashboard</a>
+              <a href="admin-dashboard.html">⚙️ Admin Dashboard</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <a href="profile.html">👤 My Profile</a>
+              <a href="settings.html">⚙️ Settings</a>
+              <a href="notifications.html">🔔 Notifications</a>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-section">
+              <button onclick="logout()">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Login Button (Desktop only) -->
+        <a href="login.html" class="btn btn-small login-btn">Login</a>
+        
+        <!-- Hamburger Menu (Mobile/Tablet) -->
+        <button class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu (Shown on hamburger click) -->
+    <div class="mobile-nav-menu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search courses..." aria-label="Search">
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="tutors.html">Tutors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="login.html" class="btn btn-small" style="width: 100%;">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== SETTINGS SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <h1 style="margin-bottom: 2rem;">Settings</h1>
+
+      <div class="settings-grid">
+        <!-- Sidebar Menu -->
+        <div class="settings-sidebar">
+          <ul class="settings-menu">
+            <li><a href="#" onclick="switchSection('account')" class="active">Account</a></li>
+            <li><a href="#" onclick="switchSection('notifications')">Notifications</a></li>
+            <li><a href="#" onclick="switchSection('privacy')">Privacy & Security</a></li>
+            <li><a href="#" onclick="switchSection('display')">Display & Language</a></li>
+            <li><a href="#" onclick="switchSection('learning')">Learning Preferences</a></li>
+            <li><a href="#" onclick="switchSection('billing')">Billing</a></li>
+          </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+          <!-- Account Settings -->
+          <div id="account" class="settings-section active">
+            <h3>Account Settings</h3>
+
+            <div class="info-box">
+              <p>📧 Email: <strong>aisha@email.com</strong> • <a href="#">Change</a></p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Two-Factor Authentication</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Add an extra layer of security to your account</p>
+            </div>
+
+            <div class="setting-group">
+              <label for="password" class="setting-label">Change Password</label>
+              <p class="setting-description">Last changed 3 months ago</p>
+              <button class="btn btn-secondary">Update Password</button>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Active Sessions</label>
+              <p class="setting-description">Manage devices that have access to your account</p>
+              <button class="btn btn-secondary">View All Sessions</button>
+            </div>
+          </div>
+
+          <!-- Notification Settings -->
+          <div id="notifications" class="settings-section">
+            <h3>Notification Preferences</h3>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Email Notifications</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Receive important updates via email</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Course Updates</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Get notified when courses are updated</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>New Messages</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Receive alerts for new messages from tutors</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Marketing Emails</span>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Promotional content and special offers</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Notification Frequency</label>
+              <select>
+                <option selected>Real-time (as it happens)</option>
+                <option>Daily Digest</option>
+                <option>Weekly Digest</option>
+                <option>Never</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Privacy Settings -->
+          <div id="privacy" class="settings-section">
+            <h3>Privacy & Security</h3>
+
+            <div class="setting-group">
+              <label class="setting-label">Profile Visibility</label>
+              <select>
+                <option selected>Private (only visible to me)</option>
+                <option>Public (visible to other Babdude members)</option>
+                <option>Tutors Only</option>
+              </select>
+              <p class="setting-description">Control who can see your profile</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Show Learning Progress</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Allow tutors to see your progress</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Data Collection</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Help improve Babdude by sharing usage data</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Download Your Data</label>
+              <p class="setting-description">Download a copy of your personal data</p>
+              <button class="btn btn-secondary">Download Data</button>
+            </div>
+          </div>
+
+          <!-- Display Settings -->
+          <div id="display" class="settings-section">
+            <h3>Display & Language</h3>
+
+            <div class="setting-group">
+              <label class="setting-label">Theme Preference</label>
+              <div class="checkbox-group">
+                <div class="checkbox-item">
+                  <input type="radio" id="light-mode" name="theme" checked>
+                  <label for="light-mode">☀️ Light Mode</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="radio" id="dark-mode" name="theme">
+                  <label for="dark-mode">🌙 Dark Mode</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="radio" id="auto-mode" name="theme">
+                  <label for="auto-mode">🔄 Auto (follows system)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Language</label>
+              <select>
+                <option selected>English</option>
+                <option>Hausa</option>
+                <option>Yoruba</option>
+                <option>Igbo</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Text Size</label>
+              <select>
+                <option>Small</option>
+                <option selected>Normal</option>
+                <option>Large</option>
+                <option>Extra Large</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Compact View</span>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Show more content on screen at once</p>
+            </div>
+          </div>
+
+          <!-- Learning Preferences -->
+          <div id="learning" class="settings-section">
+            <h3>Learning Preferences</h3>
+
+            <div class="setting-group">
+              <label class="setting-label">Video Playback Speed</label>
+              <select>
+                <option>0.75x</option>
+                <option selected>1x (Normal)</option>
+                <option>1.25x</option>
+                <option>1.5x</option>
+                <option>2x</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Video Subtitles</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Display subtitles in videos</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Learning Goal</label>
+              <input type="number" placeholder="Hours per week" value="5">
+              <p class="setting-description">Set your weekly learning target</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Reminders</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Get reminders to continue learning</p>
+            </div>
+          </div>
+
+          <!-- Billing Settings -->
+          <div id="billing" class="settings-section">
+            <h3>Billing & Subscription</h3>
+
+            <div class="info-box">
+              <p>💳 Current Plan: <strong>Premium Student</strong> • $9.99/month</p>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Subscription Status</label>
+              <p class="setting-description">Active • Renews on August 20, 2024</p>
+              <button class="btn btn-secondary">Manage Subscription</button>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Payment Method</label>
+              <p class="setting-description">Visa ending in 4242</p>
+              <button class="btn btn-secondary">Update Payment</button>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Billing History</label>
+              <p class="setting-description">View your past invoices and transactions</p>
+              <button class="btn btn-secondary">View History</button>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">
+                <span>Automatic Renewal</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </label>
+              <p class="setting-description">Automatically renew subscription</p>
+            </div>
+          </div>
+
+          <!-- Danger Zone (visible on all sections) -->
+          <div class="danger-zone">
+            <div class="danger-title">⚠️ Danger Zone</div>
+            <p class="danger-description">These actions cannot be undone. Please proceed with caution.</p>
+            <button class="btn btn-secondary" style="margin-right: 0.5rem; margin-bottom: 0.5rem;">🔒 Deactivate Account</button>
+            <button class="btn" style="background: var(--danger); margin-bottom: 0.5rem;">🗑️ Delete Account Permanently</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Babdude</h3>
+        <p class="text-muted">Transforming education through quality online learning and expert tutoring.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="tutors.html">Tutors</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Learning</h3>
+        <ul>
+          <li><a href="courses.html">WAEC Courses</a></li>
+          <li><a href="courses.html">JAMB Prep</a></li>
+          <li><a href="courses.html">Science Courses</a></li>
+          <li><a href="courses.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Babdude Tutorial Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchSection(sectionId) {
+      event.preventDefault();
+      
+      // Hide all sections
+      document.querySelectorAll('.settings-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // Remove active from all menu items
+      document.querySelectorAll('.settings-menu a').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Show selected section
+      document.getElementById(sectionId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Add event listeners to toggles
+    document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+      toggle.addEventListener('change', () => {
+        const label = toggle.closest('.setting-label').textContent.trim().split('\n')[0];
+        const status = toggle.checked ? 'enabled' : 'disabled';
+        showToast(`${label} ${status}`, 'success');
+      });
+    });
+  </script>
+</body>
+</html>
